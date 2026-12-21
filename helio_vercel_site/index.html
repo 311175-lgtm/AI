@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曜讀 Helio｜高雄屋頂太陽能 AI 智能評估</title>
+<meta name="claude:search" content="高雄屋頂太陽能評估網站（示範頁）。輸入縣市、月電費、屋頂面積、朝向、傾角與遮蔭，即時算出建議面板數、年發電量、電費節省、回本年限與 20 年現金流，並附可拖曳時間的太陽軌跡互動圖。深藍底搭配金色的精品儀器風格，類似 solar calculator 或太陽能板試算器。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EEF1F0;--paper-2:#E2E8E7;--ink:#0F202B;--ink-2:#47596A;--line:#C5CFD1;--deep0:#0E2430;--deep:#14303D;--on-deep:#EAF0F0;--on-deep-2:#A8BCC6;--line-deep:#2A4958;--sun:#F2A900;--sun-text:#8A5800;--c1:#5AA3E0;--c2:#D08C10;
+--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#0B171E;--paper-2:#122430;--ink:#E7EEEF;--ink-2:#9FB2BC;--line:#25404D;--sun-text:#F2B93B}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;line-height:1.25;letter-spacing:.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(14,36,48,.92);backdrop-filter:blur(10px);color:var(--on-deep);border-bottom:1px solid var(--line-deep)}
+.nav-in{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.04em}
+.brand small{font:500 12px/1 var(--sans);color:var(--on-deep-2);letter-spacing:.14em}
+.nav nav{margin-left:auto;display:flex;gap:26px;font-size:14px}
+.nav nav a{text-decoration:none;color:var(--on-deep-2)}
+.nav nav a:hover{color:var(--on-deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;background:var(--sun);color:#1B1300;font:700 15px/1 var(--sans);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--on-deep);border:1px solid var(--line-deep)}
+.nav .btn{padding:9px 18px;font-size:14px}
+@media (max-width:760px){.nav nav a:not(.btn){display:none}.nav-in{gap:12px}}
+</style>
+<div class="nav-in">
+<a class="brand" href="#top" aria-label="曜讀 Helio 首頁">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="5.2" fill="#F2A900"/><g stroke="#F2A900" stroke-width="1.8" stroke-linecap="round"><path d="M13 2v3.2M13 20.8V24M2 13h3.2M20.8 13H24M5.2 5.2l2.2 2.2M18.6 18.6l2.2 2.2M5.2 20.8l2.2-2.2M18.6 7.4l2.2-2.2"/></g></svg>
+曜讀 <small>HELIO</small></a>
+<nav><a href="#estimator">評估器</a><a href="#method">計算方式</a><a href="#faq">常見問題</a><a class="btn" href="#estimator">開始評估</a></nav>
+</div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+<style>
+.hero{background:var(--deep0);color:var(--on-deep);padding:64px 24px 40px}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,4.4vw,58px);line-height:1.2}
+.hero .lead{color:var(--on-deep-2);max-width:31em;margin:24px 0 34px;font-size:17px;line-height:1.85}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{max-width:1240px;margin:56px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.facts div{border-top:1px solid var(--line-deep);padding-top:16px}
+.facts b{display:block;font:700 26px/1.3 var(--serif);color:var(--on-deep)}
+.facts span{display:block;color:var(--on-deep-2);font-size:14px;margin-top:4px;line-height:1.6}
+.sky{margin:0;background:var(--deep);border:1px solid var(--line-deep);border-radius:16px;padding:18px 18px 16px}
+.sky-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sky-top h2{font:500 14px/1.4 var(--sans);color:var(--on-deep-2)}
+.pill{display:flex;gap:4px;border:0;margin:0;padding:3px;background:rgba(255,255,255,.06);border-radius:999px}
+.pill label{position:relative}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:block;padding:5px 13px;border-radius:999px;font-size:13px;color:var(--on-deep-2);cursor:pointer;white-space:nowrap}
+.pill input:checked+span{background:var(--on-deep);color:#0E2430;font-weight:500}
+.pill label:has(input:focus-visible){outline:2px solid var(--sun);border-radius:999px}
+#skySvg{display:block;width:100%;height:auto;touch-action:none}
+#skySvg text{font-family:var(--sans)}
+.sky-ctl{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.sky-ctl button{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-deep);background:transparent;color:var(--on-deep);cursor:pointer;display:grid;place-items:center}
+.sky-ctl button:hover{background:rgba(255,255,255,.08)}
+.sky-ctl input[type=range]{flex:1;accent-color:var(--sun)}
+.sky-ctl output{flex:none;min-width:6.5em;text-align:right;font-variant-numeric:tabular-nums;color:var(--on-deep);font-size:14px}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.read div{border-top:1px solid var(--line-deep);padding-top:8px}
+.read dt{font-size:12px;color:var(--on-deep-2)}
+.read dd{margin:0;font:500 20px/1.4 var(--serif);font-variant-numeric:tabular-nums}
+.sky figcaption{margin-top:12px;font-size:12px;color:var(--on-deep-2);line-height:1.6}
+@media (max-width:960px){.hero-in{grid-template-columns:minmax(0,1fr);gap:36px}.facts{grid-template-columns:minmax(0,1fr);gap:20px}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:40px}}
+</style>
+<div class="hero-in">
+<div>
+<h1>你的屋頂，<br>一年接得住多少陽光？</h1>
+<p class="lead">服務高雄地區。輸入縣市、屋頂條件和每月電費，曜讀用各縣市日照估值與台電累進電價，算出該裝幾片面板、每年發多少電、多久回本。</p>
+<div class="cta"><a class="btn" href="#estimator">開始評估我的屋頂</a><a class="btn ghost" href="#method">看計算方式</a></div>
+</div>
+
+<figure class="sky">
+<div class="sky-top">
+<h2>台灣的太陽軌跡（北緯 23.7°）</h2>
+<fieldset class="pill" aria-label="選擇日期" style="border:0">
+<label><input type="radio" name="skyday" id="sd-now" value="now" checked><span>今天</span></label>
+<label><input type="radio" name="skyday" id="sd-sum" value="sum"><span>夏至</span></label>
+<label><input type="radio" name="skyday" id="sd-eqx" value="eqx"><span>春秋分</span></label>
+<label><input type="radio" name="skyday" id="sd-win" value="win"><span>冬至</span></label>
+</fieldset>
+</div>
+<svg id="skySvg" viewBox="0 0 760 450" role="img" aria-label="太陽高度與方位的軌跡圖，可用下方滑桿查看一天中任一時刻的太陽位置"></svg>
+<div class="sky-ctl">
+<button type="button" id="play" aria-label="播放一天的太陽移動"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button>
+<input type="range" id="tod" min="5" max="19" step="0.05" value="12" aria-label="太陽時間">
+<output id="todOut" for="tod">12:00</output>
+</div>
+<dl class="read">
+<div><dt>太陽高度</dt><dd id="rAlt">—</dd></div>
+<div><dt>太陽方位</dt><dd id="rAz">—</dd></div>
+<div><dt>水平面輻照</dt><dd id="rIrr">—</dd></div>
+<div><dt>當日日照長度</dt><dd id="rLen">—</dd></div>
+</dl>
+<figcaption>晴天示意圖：以太陽時計算，輻照為簡化估值，僅用來說明方位與高度如何影響發電。</figcaption>
+</figure>
+</div>
+
+<div class="facts">
+<div><b>每瓩 3,000 元</b><span>2026–2028 家戶屋頂光電補助，每案上限 30 萬元</span></div>
+<div><b>每度 5.6279 元</b><span>2026 年屋頂型 1 至 10 瓩的躉購費率上限</span></div>
+<div><b>每度 8.86 元</b><span>住宅夏月電價（6–9 月）最高級距，月用電超過 1,000 度才適用</span></div>
+</div>
+</section>
+
+<section class="rm" id="roofmap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+.faq summary,h1,h2,h3{text-wrap:balance}
+.faq summary{align-items:flex-start;line-break:strict}
+.faq summary::after{flex:none}
+.rm{padding:72px 20px 0}
+.rm h2{font-size:clamp(28px,3.2vw,40px)}
+.rm p{color:var(--ink-2);margin:10px 0 18px}
+.rm .bar2{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.rm select,.rm .bar2 button{width:auto;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.rm .bar2 .btn{background:var(--sun);color:#1B1300;border:0}
+#rmMap{height:min(520px,70vh);border-radius:16px;position:relative;z-index:0;isolation:isolate;cursor:crosshair}
+</style>
+<div class="wrap">
+<h2>在衛星圖上圈出你的屋頂</h2>
+<p>選行政區後拖曳地圖找到自家屋頂，依序點選屋頂的每個角落。</p>
+<div class="bar2">
+<select id="rmArea" aria-label="行政區">
+<option value="22.627,120.301">市中心</option><option value="22.627,120.357">鳳山</option><option value="22.687,120.295">左營</option><option value="22.647,120.318">三民</option><option value="22.621,120.313">苓雅</option><option value="22.727,120.326">楠梓</option><option value="22.797,120.296">岡山</option><option value="22.594,120.318">前鎮</option></select>
+<button type="button" id="rmGps">定位我的位置</button><button type="button" id="rmUndo">復原一點</button><button type="button" id="rmClear">清除</button><button type="button" class="btn" id="rmUse">套用到試算</button>
+</div>
+<div id="rmMap"></div>
+<p id="rmMsg" role="status">影像：內政部國土測繪中心。圈選面積僅供初估，仍以現場丈量為準。</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(()=>{
+const q=i=>document.getElementById(i),say=t=>q('rmMsg').textContent=t;
+if(!window.L){say('地圖載入失敗，請檢查網路後重新整理。');return}
+const map=window.__helioRoofMap=L.map('rmMap',{scrollWheelZoom:false,doubleClickZoom:false}).setView([22.627,120.301],18);
+L.tileLayer('https://wmts.nlsc.gov.tw/wmts/PHOTO2/default/GoogleMapsCompatible/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'內政部國土測繪中心'}).addTo(map);
+const layer=L.layerGroup().addTo(map);let pts=[];
+const size=()=>{if(pts.length<3)return 0;const k=Math.cos(pts[0].lat*Math.PI/180)*111320;
+  return Math.abs(pts.reduce((s,a,i)=>{const b=pts[(i+1)%pts.length];return s+(a.lng*k)*(b.lat*110750)-(b.lng*k)*(a.lat*110750)},0))/2};
+const draw=()=>{layer.clearLayers();
+  if(pts.length>1)L.polygon(pts,{color:'#F2A900',weight:3,fillOpacity:.25}).addTo(layer);
+  pts.forEach(p=>L.circleMarker(p,{radius:5,color:'#F2A900',fillOpacity:1}).addTo(layer));
+  say(size()?'圈選約 '+Math.round(size())+' m²':'已點 '+pts.length+' 個角落，至少需要 3 個。')};
+map.on('click',e=>{pts.push(e.latlng);draw()});
+q('rmUndo').onclick=()=>{pts.pop();draw()};
+q('rmClear').onclick=()=>{pts=[];draw()};
+q('rmArea').onchange=e=>map.setView(e.target.value.split(',').map(Number),18);
+q('rmGps').onclick=()=>map.locate({setView:true,maxZoom:19});
+map.on('locationerror',()=>say('無法取得位置，請改用行政區選單。'));
+q('rmUse').onclick=()=>{const s=size();if(!s){say('請先點選至少 3 個角落。');return}
+  const v=Math.min(200,Math.max(10,Math.round(s*.7))),a=q('area');a.value=v;a.dispatchEvent(new Event('input',{bubbles:true}));
+  say('圈選約 '+Math.round(s)+' m²，以七成可用估算，套用 '+v+' m²'+(s*.7>200?'（試算上限）':s*.7<10?'（試算下限）':'')+'。')};
+})();
+</script>
+</section>
+<section class="est" id="estimator">
+<style>
+.est{padding:88px 24px}
+.wrap{max-width:1240px;margin:0 auto}
+.est-head{max-width:40em;margin-bottom:40px}
+.est-head h2{font-size:clamp(28px,3.2vw,40px)}
+.est-head p{color:var(--ink-2);margin-top:14px}
+.est-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.form{display:grid;gap:26px}
+.field{border:0;padding:0;margin:0;min-width:0}
+.field>legend,.field>label.lg{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:0;font-weight:500;font-size:15px;margin-bottom:10px}
+.field .val{font:500 15px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+.field .hint{display:block;color:var(--ink-2);font-size:13px;margin-top:6px;line-height:1.6}
+select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);color:var(--ink);font:400 15px var(--sans)}
+input[type=range]{width:100%;accent-color:var(--sun)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper-2)}
+.opt{position:relative;flex:1 1 auto;display:block}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;padding:10px 12px;text-align:center;font-size:14px;line-height:1.4;cursor:pointer;color:var(--ink-2)}
+.opt+.opt span{border-left:1px solid var(--line)}
+.opt input:checked+span{background:var(--ink);color:var(--paper);font-weight:500}
+.opt:has(input:focus-visible){outline:2px solid var(--sun);outline-offset:-2px}
+.compass{display:grid;grid-template-columns:repeat(3,64px);grid-auto-rows:44px;gap:6px}
+.compass .opt span{height:100%;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper-2)}
+.compass .opt+.opt span{border-left:1px solid var(--line)}
+.compass .opt input:checked+span{border-color:var(--ink)}
+.compass .mid{display:grid;place-items:center;color:var(--ink-2);font-size:12px}
+.cwrap{display:flex;gap:20px;align-items:center}
+.cwrap p{font-size:13px;color:var(--ink-2);line-height:1.7}
+.tag{font-size:12px;color:var(--ink-2);margin-top:20px;line-height:1.7}
+@media (max-width:960px){.est-grid{grid-template-columns:minmax(0,1fr)}.est{padding:64px 20px}}
+</style>
+<div class="wrap">
+<div class="est-head">
+<h2>三十秒，估出你的屋頂值多少</h2>
+<p>調整任一欄位，右側報告立刻重算。預設值是常見的透天頂樓，你可以直接改成自己的條件。</p>
+</div>
+<div class="est-grid">
+<form class="form" onsubmit="return false" aria-label="屋頂條件">
+<div class="field"><label class="lg" for="city">縣市</label>
+<select id="city"></select>
+<span class="hint">各縣市的日照基準為示意估值，並非氣象署實測。</span></div>
+
+<div class="field"><label class="lg" for="bill">每月平均電費 <span class="val" id="billV">NT$ 2,000</span></label>
+<input type="range" id="bill" min="300" max="8000" step="100" value="2000">
+<span class="hint">約等於全年平均，夏月與非夏月會自動換算。</span></div>
+
+<div class="field"><label class="lg" for="area">屋頂可用面積 <span class="val" id="areaV">45 m²</span></label>
+<input type="range" id="area" min="10" max="200" step="1" value="45">
+<span class="hint">扣掉水塔、樓梯間與女兒牆後能用的面積。</span></div>
+
+<fieldset class="field"><legend>屋頂類型</legend>
+<div class="seg">
+<label class="opt"><input type="radio" name="roof" id="roof-flat" value="flat" checked><span>RC 平屋頂</span></label>
+<label class="opt"><input type="radio" name="roof" id="roof-pitched" value="pitched"><span>斜屋頂</span></label>
+<label class="opt"><input type="radio" name="roof" id="roof-metal" value="metal"><span>鐵皮屋頂</span></label>
+</div>
+<span class="hint">平屋頂要架高並留出前後排間距，每瓩需要的面積比斜屋頂大。</span></fieldset>
+
+<fieldset class="field"><legend>面板朝向</legend>
+<div class="cwrap">
+<div class="compass">
+<label class="opt"><input type="radio" name="az" id="az-NW" value="NW"><span>西北</span></label>
+<label class="opt"><input type="radio" name="az" id="az-N" value="N"><span>北</span></label>
+<label class="opt"><input type="radio" name="az" id="az-NE" value="NE"><span>東北</span></label>
+<label class="opt"><input type="radio" name="az" id="az-W" value="W"><span>西</span></label>
+<div class="mid">屋頂</div>
+<label class="opt"><input type="radio" name="az" id="az-E" value="E"><span>東</span></label>
+<label class="opt"><input type="radio" name="az" id="az-SW" value="SW"><span>西南</span></label>
+<label class="opt"><input type="radio" name="az" id="az-S" value="S" checked><span>南</span></label>
+<label class="opt"><input type="radio" name="az" id="az-SE" value="SE"><span>東南</span></label>
+</div>
+<p>面板面向的方位。台灣在北半球，朝南的全年發電量最高。</p>
+</div></fieldset>
+
+<div class="field"><label class="lg" for="tilt">面板傾角 <span class="val" id="tiltV">15°</span></label>
+<input type="range" id="tilt" min="0" max="45" step="1" value="15">
+<span class="hint">平屋頂常見 10–15°，斜屋頂則依屋面坡度。台灣約 20° 左右最理想。</span></div>
+
+<fieldset class="field"><legend>遮蔭情況</legend>
+<div class="seg">
+<label class="opt"><input type="radio" name="shade" id="sh-0" value="0"><span>幾乎沒有</span></label>
+<label class="opt"><input type="radio" name="shade" id="sh-1" value="1" checked><span>輕微</span></label>
+<label class="opt"><input type="radio" name="shade" id="sh-2" value="2"><span>中度</span></label>
+<label class="opt"><input type="radio" name="shade" id="sh-3" value="3"><span>嚴重</span></label>
+</div>
+<span class="hint">鄰棟高樓、水塔、女兒牆或樹木，在早晚或冬季遮到面板的程度。</span></fieldset>
+
+<fieldset class="field"><legend>白天家裡的用電</legend>
+<div class="seg">
+<label class="opt"><input type="radio" name="day" id="d-office" value="office" checked><span>上班族</span></label>
+<label class="opt"><input type="radio" name="day" id="d-mixed" value="mixed"><span>半天在家</span></label>
+<label class="opt"><input type="radio" name="day" id="d-home" value="home"><span>長時間在家／店面</span></label>
+</div>
+<span class="hint">白天用掉的電，可以直接抵掉電費；用不完的再賣給台電。</span></fieldset>
+
+<fieldset class="field"><legend>售電方式</legend>
+<div class="seg">
+<label class="opt"><input type="radio" name="mode" id="m-self" value="self" checked><span>自用，餘電躉購</span></label>
+<label class="opt"><input type="radio" name="mode" id="m-full" value="full"><span>全額躉購</span></label>
+</div></fieldset>
+</form>
+
+<aside class="res" aria-live="polite" aria-label="評估報告">
+<style>
+.res{background:var(--deep);color:var(--on-deep);border-radius:16px;padding:32px;display:grid;gap:30px;min-width:0}
+.res-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.res-top h3{font-size:15px;font-family:var(--sans);font-weight:500;color:var(--on-deep-2)}
+.demo{font-size:12px;color:var(--on-deep-2);border:1px solid var(--line-deep);border-radius:999px;padding:2px 10px}
+.story{font:500 19px/1.9 var(--serif);max-width:34em}
+.story small{display:block;font:400 13px/1.7 var(--sans);color:var(--on-deep-2);margin-top:10px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.big div{border-top:2px solid var(--sun);padding-top:12px}
+.big dt{font-size:13px;color:var(--on-deep-2)}
+.big dd{margin:2px 0 0;font:700 clamp(30px,3.6vw,46px)/1.2 var(--serif);font-variant-numeric:tabular-nums}
+.big dd small{font:400 15px var(--sans);color:var(--on-deep-2);margin-left:4px}
+.ledger{margin:0}
+.ledger div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-top:1px solid var(--line-deep);align-items:baseline}
+.ledger dt{font-size:15px}
+.ledger dt small{display:block;font-size:12px;color:var(--on-deep-2);line-height:1.5;margin-top:2px}
+.ledger dd{margin:0;font:500 17px/1.4 var(--sans);font-variant-numeric:tabular-nums;text-align:right}
+.stepper{display:grid;gap:8px;padding:16px;border:1px solid var(--line-deep);border-radius:12px}
+.stepper .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.stepper label.chk{display:flex;gap:8px;align-items:center;color:var(--on-deep-2);font-size:13px;cursor:pointer}
+.stepper input[type=checkbox]{accent-color:var(--sun);width:16px;height:16px}
+.stepper input[type=range]{accent-color:var(--sun)}
+.chart{position:relative}
+.chart h4{margin:0 0 6px;font:500 15px/1.5 var(--sans)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--on-deep-2);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:3px;border-radius:2px;vertical-align:3px;width:16px}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.chart svg text{font-family:var(--sans)}
+.chart .tick{font-size:11.5px;fill:var(--on-deep-2)}
+.chart .grid{stroke:var(--line-deep);stroke-width:1}
+.chart .axis{stroke:#6F8997;stroke-width:1.2}
+.tip{position:absolute;pointer-events:none;background:#0A1B24;border:1px solid var(--line-deep);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.6;white-space:nowrap;opacity:0;transform:translate(-50%,-100%);z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.tip b{font-weight:500;color:var(--on-deep)}
+.tip span{color:var(--on-deep-2)}
+details.tbl{margin-top:6px;font-size:13px;color:var(--on-deep-2)}
+details.tbl summary{cursor:pointer;width:max-content}
+details.tbl table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+details.tbl th,details.tbl td{padding:4px 8px;border-top:1px solid var(--line-deep);text-align:right;font-weight:400}
+details.tbl th:first-child,details.tbl td:first-child{text-align:left}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.duo h4{margin:0 0 10px;font:500 15px/1.5 var(--sans)}
+.roofbox{position:relative}
+.roofbox svg{display:block;width:100%;height:auto;border-radius:8px;background:#0F2733}
+.roofbox p{font-size:12.5px;color:var(--on-deep-2);margin-top:8px}
+.log{list-style:none;margin:0;padding:0 0 0 18px;border-left:1px solid var(--line-deep);display:grid;gap:14px;font-size:13.5px;line-height:1.6}
+.log li{position:relative}
+.log li::before{content:"";position:absolute;left:-23px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--sun);border:2px solid var(--deep)}
+.log b{display:block;font-weight:500}
+.log span{color:var(--on-deep-2)}
+.score{display:grid;gap:8px}
+.score .row{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:4px;transition:width .35s ease}
+@media (max-width:640px){.res{padding:22px 18px}.duo{grid-template-columns:minmax(0,1fr)}.big{gap:16px}}
+</style>
+<div class="res-top"><h3>AI 評估報告</h3><span class="demo">示範模型</span></div>
+<p class="story" id="story"></p>
+
+<dl class="big">
+<div><dt>預估回本</dt><dd id="bPay">—</dd></div>
+<div><dt>20 年累計淨收益</dt><dd id="bNet">—</dd></div>
+</dl>
+
+<dl class="ledger" id="ledger"></dl>
+
+<div class="stepper">
+<div class="row"><span>面板片數（550W／片）</span><b id="npV">—</b></div>
+<input type="range" id="np" min="2" max="20" step="1" value="11" aria-label="面板片數">
+<label class="chk"><input type="checkbox" id="follow" checked> 跟隨 AI 建議的片數</label>
+</div>
+
+<div class="chart" id="cMonthly">
+<h4>每月發電量與用電量</h4>
+<div class="legend"><span><i style="background:var(--c1)"></i>發電量</span><span><i class="ln" style="background:var(--c2)"></i>月用電量</span><span>單位：度（kWh）</span></div>
+<svg viewBox="0 0 620 270" role="img" aria-label="十二個月的發電量長條與用電量折線"></svg>
+<div class="tip"></div>
+<details class="tbl"><summary>以表格檢視</summary><div></div></details>
+</div>
+
+<div class="chart" id="cCash">
+<h4>20 年累計現金流</h4>
+<div class="legend"><span><i class="ln" style="background:var(--on-deep)"></i>累計淨現金（已扣除造價、維運與換逆變器）</span></div>
+<svg viewBox="0 0 620 270" role="img" aria-label="二十年累計現金流折線圖，標示回本年份"></svg>
+<div class="tip"></div>
+<details class="tbl"><summary>以表格檢視</summary><div></div></details>
+</div>
+
+<div class="duo">
+<div class="roofbox"><h4>屋頂配置示意</h4><svg id="roofSvg" viewBox="0 0 400 300" role="img" aria-label="屋頂與面板配置俯視示意圖"></svg><p id="roofCap"></p></div>
+<div><h4>分析過程</h4><ol class="log" id="log"></ol></div>
+</div>
+
+<div class="score"><div class="row"><span>屋頂適配度</span><b id="scoreTxt">—</b></div><div class="bar"><i id="scoreBar" style="width:0"></i></div>
+<span style="font-size:12.5px;color:var(--on-deep-2)">= 朝向與傾角效率 × (1 − 遮蔭損失)，100 分代表台灣的理想屋頂。</span></div>
+</aside>
+</div>
+<p class="tag">示範頁面：以規則型估算模型計算，並非衛星影像辨識或即時氣象模擬；日照與造價參數為示意假設，結果不構成報價或投資建議。</p>
+</div>
+</section>
+
+<section class="method" id="method">
+<style>
+.method{padding:88px 24px;background:var(--paper-2)}
+.method h2{font-size:clamp(28px,3.2vw,40px);max-width:16em}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:44px}
+.mgrid div{border-top:1px solid var(--ink);padding-top:16px}
+.mgrid h3{font-size:20px;margin-bottom:8px}
+.mgrid p{color:var(--ink-2);max-width:34em}
+.src{margin-top:40px;font-size:13px;color:var(--ink-2);max-width:60em;line-height:1.8}
+@media (max-width:820px){.mgrid{grid-template-columns:minmax(0,1fr)}.method{padding:64px 20px}}
+</style>
+<div class="wrap">
+<h2>估算怎麼算，每一步都攤開</h2>
+<div class="mgrid">
+<div><h3>日照基準</h3><p>每個縣市先給一個「每瓩每年可發多少度」的基準，再依月份分配：南部夏季佔比高，北部冬季偏低。數值是示意估計，正式設計應改用實測日照資料。</p></div>
+<div><h3>朝向、傾角與遮蔭</h3><p>朝南、約 20° 為 100%。偏東西、偏北，或傾角太平、太陡都會折減；平屋頂傾角越小，朝向的影響也越小。遮蔭損失依你選的程度直接扣除。</p></div>
+<div><h3>電費與售電</h3><p>用台電住宅累進電價，逐月算「白天用掉的度數省了多少」，用不完的電按 2026 年屋頂型躉購費率賣出。容量跨過 10 瓩，費率會往下掉一級，所以 AI 的建議常停在 9.9 瓩附近。</p></div>
+<div><h3>成本與回本</h3><p>造價隨容量遞減（約每瓩 5.2 至 6.7 萬元，為示意假設），扣掉每瓩 3,000 元、上限 30 萬的補助。每年衰減 0.5%，第 12 年換逆變器，每年另計清潔維運。</p></div>
+</div>
+<p class="src">資料依據：台電住宅累進電價表（2026 夏月與非夏月）、經濟部 2026 年度再生能源電能躉購費率、經濟部能源署「家戶屋頂設置太陽光電加速計畫」。減碳以每度約 0.47 公斤 CO₂ 估算。電價與補助可能調整，請以官方最新公告為準。</p>
+</div>
+</section>
+
+<section class="faq" id="faq">
+<style>
+.faq{padding:88px 24px}
+.faq h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:32px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:700 18px/1.5 var(--serif);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--ink-2)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--ink-2);margin-top:12px;max-width:42em}
+.faq .wrap{max-width:860px}
+@media (max-width:820px){.faq{padding:64px 20px}}
+</style>
+<div class="wrap">
+<h2>常見問題</h2>
+<details><summary>這個評估準嗎？</summary><p>它適合用來比較方案、判斷值不值得找人詢價，不能取代正式報價。正式設計還要現場確認屋頂結構、防水、遮蔭、逆變器位置與併網條件。</p></details>
+<details><summary>自用加餘電躉購，和全額躉購差在哪？</summary><p>自用是白天先用掉自己發的電，省下的是電費帳單上的級距電價，剩下的才賣給台電；全額躉購是發的電全部賣給台電。哪個划算要看你的用電級距：高級距的自用價值可能超過躉購價，低級距則可能低於躉購價。</p></details>
+<details><summary>夏月電價會讓結果不同嗎？</summary><p>會。6 至 9 月的級距電價較高，同時日照也強，自用省下的金額會比其他月份多。評估器逐月計算，所以會反映這個差異。</p></details>
+<details><summary>補助怎麼申請？</summary><p>能源署 2026 至 2028 年推動家戶屋頂光電補助，每瓩 3,000 元，每案上限 30 萬元。申請資格、建物條件與時程以能源署公告為準，通常由施工業者協助送件。</p></details>
+<details><summary>屋頂有加蓋或需要承重評估怎麼辦？</summary><p>設置光電通常需要合法建物，屋頂結構承載、防水層與排水也要一併檢查。建議先請合格業者現場勘查，再決定面板片數與固定方式。</p></details>
+</div>
+</section>
+<section class="proc" id="process">
+<style>
+.proc,.book{padding:88px 24px}
+.proc{background:var(--deep0);color:var(--on-deep)}
+.proc h2,.book h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:32px}
+.proc ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
+.proc li{counter-increment:s;border-top:2px solid var(--sun);padding-top:14px;color:var(--on-deep-2);font-size:14px}
+.proc li b{display:block;font:700 19px/1.5 var(--serif);color:var(--on-deep);margin-bottom:4px}
+.proc li b::before{content:counter(s) ". "}
+.book .wrap{max-width:760px}
+.book form{display:grid;gap:16px}
+.book label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.book input,.book select,.book textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);color:var(--ink);font:400 15px/1.7 var(--sans)}
+.book .note{font-size:13px;color:var(--ink-2)}
+#bkOut{display:grid;gap:12px;margin-top:24px}
+#bkOut[hidden]{display:none}
+@media (max-width:820px){.proc,.book{padding:64px 20px}}
+</style>
+<div class="wrap">
+<h2>從評估到發電，六個步驟</h2>
+<ol>
+<li><b>現場勘查</b>確認屋頂結構、防水、遮蔭與配電位置。</li>
+<li><b>設計與報價</b>排定面板配置、逆變器與支架，提出正式報價。</li>
+<li><b>併聯與備案申請</b>向台電申請併聯審查，向主管機關申請同意備案。</li>
+<li><b>施工安裝</b>支架、面板、配線與防水收尾。</li>
+<li><b>掛表併聯</b>台電查驗後裝表，系統開始發電。</li>
+<li><b>設備登記與補助</b>完成登記，依公告資格申請補助。</li>
+</ol>
+</div>
+</section>
+
+<section class="book" id="book">
+<div class="wrap">
+<h2>預約高雄現場勘查</h2>
+<form id="bkForm">
+<label>稱呼<input id="bkName" autocomplete="name" required></label>
+<label>聯絡電話<input id="bkTel" type="tel" autocomplete="tel" required></label>
+<label>方便聯絡時段<select id="bkTime"><option>平日白天</option><option>平日晚上</option><option>週末</option></select></label>
+<button class="btn" type="submit">產生預約單</button>
+<p class="note">預約單會帶入上方的評估結果。目前尚未連接後台，資料不會自動送出。</p>
+</form>
+<div id="bkOut" hidden>
+<textarea id="bkText" rows="9" readonly aria-label="預約單內容"></textarea>
+<button class="btn" type="button" id="bkCopy">複製預約單</button>
+<p class="note" id="bkMsg" role="status"></p>
+</div>
+</div>
+<script>
+(()=>{
+const q=id=>document.getElementById(id), t=id=>q(id)?.textContent.trim()||'—';
+q('bkForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  q('bkText').value=[
+    '【現場勘查預約】',
+    '稱呼：'+q('bkName').value,
+    '電話：'+q('bkTel').value,
+    '聯絡時段：'+q('bkTime').value,
+    '縣市：'+q('city').value,
+    '月電費：'+t('billV')+'　屋頂面積：'+t('areaV'),
+    '面板：'+t('npV'),
+    '預估回本：'+t('bPay')+'　20 年淨收益：'+t('bNet')
+  ].join('\n');
+  q('bkOut').hidden=false; q('bkMsg').textContent='';
+});
+q('bkCopy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(q('bkText').value);q('bkMsg').textContent='已複製，可以貼到 Email 或 LINE 給我們。'}
+  catch{q('bkText').select();q('bkMsg').textContent='無法自動複製，內容已選取，請手動複製。'}
+});
+const nav=document.querySelector('.nav nav');
+nav?.insertAdjacentHTML('beforeend','<a href="#process">安裝流程</a>');
+const cta=nav?.querySelector('.btn'); if(cta){cta.href='#book';cta.textContent='預約勘查';nav.append(cta)}
+})();
+</script>
+</section>
+</main>
+
+<footer class="foot">
+<style>
+.foot{background:var(--deep0);color:var(--on-deep-2);padding:40px 24px;font-size:13px;line-height:1.8}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-start}
+.foot b{font:700 18px var(--serif);color:var(--on-deep);display:block;margin-bottom:6px}
+.foot p{max-width:46em}
+</style>
+<div class="wrap"><div><b>曜讀 Helio</b><p>這是示範網站，畫面中的公司、品牌與估算結果皆為範例。電價、躉購費率與補助依 2026 年公告整理，實際以台電與經濟部最新資訊為準。</p></div><p>© 2026 Helio demo</p></div>
+</footer>
+
+<script>
+/* ===== MODEL:BEGIN ===== */
+const CITIES={'基隆市':[950,'n'],'台北市':[1050,'n'],'新北市':[1060,'n'],'桃園市':[1130,'n'],'新竹縣市':[1190,'n'],'苗栗縣':[1230,'n'],'宜蘭縣':[1000,'n'],'台中市':[1280,'s'],'彰化縣':[1300,'s'],'南投縣':[1200,'s'],'雲林縣':[1330,'s'],'嘉義縣市':[1350,'s'],'台南市':[1380,'s'],'高雄市':[1360,'s'],'屏東縣':[1350,'s'],'花蓮縣':[1200,'s'],'台東縣':[1320,'s'],'澎湖縣':[1300,'s']};
+const SHAPE={n:[.055,.058,.075,.085,.098,.100,.115,.108,.098,.092,.062,.054],s:[.068,.065,.082,.088,.099,.092,.104,.097,.092,.088,.064,.061]};
+const TARIFF={summer:[[120,1.78],[330,2.55],[500,3.80],[700,5.14],[1000,6.44],[Infinity,8.86]],normal:[[120,1.78],[330,2.26],[500,3.13],[700,4.24],[1000,5.27],[Infinity,7.03]]};
+const AZ={S:0,SE:.04,SW:.04,E:.14,W:.14,NE:.26,NW:.26,N:.32};
+const SHADE=[0,.05,.12,.25];
+const DAYSHARE={office:.25,mixed:.4,home:.6};
+const M2={flat:7,pitched:4.6,metal:4.4};
+const PANEL_KW=.55, MARGIN_YEARS=12, CO2=.474;
+const isSummer=m=>m>=5&&m<=8;
+const LOAD=m=>isSummer(m)?1.2:.9;
+function cost(kwh,summer){const t=summer?TARIFF.summer:TARIFF.normal;let c=0,prev=0;for(const [cap,r] of t){if(kwh<=prev)break;c+=(Math.min(kwh,cap)-prev)*r;prev=cap}return c}
+function demandFromBill(bill){let lo=10,hi=6000;for(let i=0;i<60;i++){const mid=(lo+hi)/2;let sum=0;for(let m=0;m<12;m++)sum+=cost(mid*LOAD(m),isSummer(m));(sum/12<bill)?lo=mid:hi=mid}return (lo+hi)/2}
+const tiltFactor=t=>1-0.00017*Math.pow(t-20,2);
+const orient=(az,tilt)=>tiltFactor(tilt)*(1-AZ[az]*Math.min(tilt,30)/30);
+const fitRate=k=>k<10?5.6279:k<20?5.3819:k<50?4.2505:4.0459;
+const unitCost=k=>Math.max(52000,70000-1100*k);
+const maxPanels=s=>Math.floor(s.area/M2[s.roof]/PANEL_KW);
+function irr(flows){let lo=-.5,hi=1;const f=r=>flows.reduce((a,c,i)=>a+c/Math.pow(1+r,i),0);if(f(lo)*f(hi)>0)return null;for(let i=0;i<80;i++){const m=(lo+hi)/2;(f(lo)*f(m)<=0)?hi=m:lo=m}return (lo+hi)/2}
+function evaluate(s,N){
+  const kwp=N*PANEL_KW, eff=orient(s.az,s.tilt)*(1-SHADE[s.shade]);
+  const annualGen=kwp*s.yield*eff, gen=SHAPE[s.region].map(f=>annualGen*f);
+  const dem=[...Array(12)].map((_,m)=>s.demandBase*LOAD(m)), rate=fitRate(kwp);
+  const self=[],surplus=[];let save=0,sale=0;
+  for(let m=0;m<12;m++){const sm=s.mode==='full'?0:Math.min(gen[m],dem[m]*DAYSHARE[s.day]);self.push(sm);surplus.push(gen[m]-sm);
+    save+=cost(dem[m],isSummer(m))-cost(dem[m]-sm,isSummer(m));sale+=(gen[m]-sm)*rate}
+  const capex=kwp*unitCost(kwp), subsidy=Math.min(3000*kwp,300000), net=capex-subsidy, y1=save+sale, om=400*kwp, inv=6000*kwp;
+  const cum=[-net];for(let y=1;y<=20;y++)cum.push(cum[y-1]+y1*Math.pow(.995,y-1)-om-(y===12?inv:0));
+  let payback=null;for(let y=1;y<=20;y++){if(cum[y]>=0&&cum[y-1]<0){payback=y-1+(-cum[y-1])/(cum[y]-cum[y-1]);break}}
+  const flows=[-net];for(let y=1;y<=20;y++)flows.push(cum[y]-cum[y-1]);
+  const annualSelf=self.reduce((a,b)=>a+b,0);
+  return {N,kwp,eff,annualGen,gen,dem,self,surplus,rate,save,sale,y1,capex,subsidy,net,cum,payback,net20:cum[20],irr:irr(flows),selfShare:annualGen?annualSelf/annualGen:0,annualSelf,co2:annualGen*CO2/1000,om,inv};
+}
+function recommend(s){
+  const max=maxPanels(s);let N=2,prev=evaluate(s,2),reason=max<=2?'area':null;
+  for(let n=3;n<=max;n++){const cur=evaluate(s,n),dB=cur.y1-prev.y1,dC=cur.net-prev.net;
+    if(dB<=0||dC/dB>MARGIN_YEARS){reason='margin';break}N=n;prev=cur;if(n===max)reason='area'}
+  return {max,N,reason};
+}
+/* ===== MODEL:END ===== */
+
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const money=v=>{const a=Math.abs(v),s=v<0?'−':'';return a>=1e4?s+'NT$ '+(a/1e4).toFixed(a>=1e6?0:1)+' 萬':s+'NT$ '+fmt(a)};
+const wan=v=>v===0?'0':(v<0?'−':'')+Math.abs(v/1e4).toFixed(Math.abs(v)<1e5?1:0).replace(/\.0$/,'')+'萬';
+const DIR={S:'正南',SE:'東南',SW:'西南',E:'正東',W:'正西',NE:'東北',NW:'西北',N:'正北'};
+const SHADE_NAME=['幾乎沒有遮蔭','輕微遮蔭','中度遮蔭','嚴重遮蔭'];
+const ROOF_NAME={flat:'RC 平屋頂',pitched:'斜屋頂',metal:'鐵皮屋頂'};
+const selOpt=Object.keys(CITIES).map(c=>`<option value="${c}">${c}</option>`).join('');
+$('city').innerHTML=selOpt;$('city').value='高雄市';
+
+const rad=Math.PI/180, LAT=23.7;
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=4?4:f<=5?5:10)*p}
+function niceStep(v){const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+function topRound(x,y,w,h,r){r=Math.min(r,w/2,h);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
+
+function read(){
+  const g=n=>document.querySelector(`input[name="${n}"]:checked`).value;
+  const city=$('city').value,c=CITIES[city];
+  return {city,yield:c[0],region:c[1],bill:+$('bill').value,area:+$('area').value,roof:g('roof'),az:g('az'),tilt:+$('tilt').value,shade:+g('shade'),day:g('day'),mode:g('mode')};
+}
+
+function update(){
+  const s=read();
+  $('billV').textContent='NT$ '+fmt(s.bill);$('areaV').textContent=s.area+' m²';$('tiltV').textContent=s.tilt+'°';
+  s.demandBase=demandFromBill(s.bill);
+  const rec=recommend(s),np=$('np');
+  np.min=2;np.max=Math.max(2,rec.max);
+  let N;
+  if($('follow').checked){N=rec.N;np.value=N}else{N=Math.min(Math.max(+np.value||2,2),np.max);np.value=N}
+  $('npV').textContent=N+' 片 · '+(N*PANEL_KW).toFixed(2)+' kWp';
+  const R=evaluate(s,N);
+  renderStory(s,R,rec);renderLedger(s,R);drawMonthly(R);drawCash(R);drawRoof(s,R);renderLog(s,R,rec);
+  const sc=Math.round(R.eff*100);
+  $('scoreTxt').textContent=sc+' 分 · '+(sc>=90?'優':sc>=80?'良':sc>=65?'可':'需謹慎');
+  $('scoreBar').style.width=Math.min(sc,100)+'%';
+}
+
+function renderStory(s,R,rec){
+  const follow=$('follow').checked;
+  let t=`${s.city}的屋頂，面板朝${DIR[s.az]}、傾角 ${s.tilt}°，扣掉遮蔭後約能發揮理想條件的 ${Math.round(R.eff*100)}%。`;
+  t+=`${follow?'AI 建議安裝':'你選擇安裝'} ${R.N} 片 550W 面板（${R.kwp.toFixed(2)} kWp），預估年發電 ${fmt(R.annualGen)} 度，`;
+  t+=s.mode==='full'?'全部賣給台電。':`約 ${Math.round(R.selfShare*100)}% 自用，其餘賣給台電。`;
+  t+=R.payback?`預估第 ${R.payback.toFixed(1)} 年回本，20 年累計淨收益約 ${money(R.net20)}。`:'在這組條件下，20 年內無法回本，建議調整朝向、減少遮蔭，或換個售電方式比較。';
+  let note='';
+  if(follow&&rec.reason==='area')note='片數目前受屋頂可用面積限制。';
+  else if(follow&&rec.reason==='margin')note=`再多裝一片，邊際回本會超過 ${MARGIN_YEARS} 年（或躉購費率下降），所以建議停在這裡。`;
+  if(['N','NE','NW'].includes(s.az))note+=' 朝北發電明顯偏低，建議先評估其他屋面。';
+  if(s.shade===3)note+=' 遮蔭嚴重，建議先處理遮蔽物，或詢問微型逆變器與功率優化器。';
+  $('story').innerHTML=t+(note?`<small>${note.trim()}</small>`:'');
+}
+
+function renderLedger(s,R){
+  $('bPay').innerHTML=R.payback?`${R.payback.toFixed(1)}<small>年</small>`:'—';
+  $('bNet').textContent=money(R.net20);
+  const rows=[
+    ['年發電量',`${fmt(R.annualGen)} 度`,`每瓩約 ${fmt(R.annualGen/R.kwp)} 度`],
+    ['預估第 1 年效益',money(R.y1),s.mode==='full'?`賣電 ${money(R.sale)}（每度 ${R.rate.toFixed(4)} 元）`:`省電費 ${money(R.save)} ＋ 賣電 ${money(R.sale)}`],
+    ['系統造價（補助後）',money(R.net),`造價 ${money(R.capex)}，補助 ${money(R.subsidy)}`],
+    ['年化報酬率（IRR）',R.irr==null?'—':(R.irr*100).toFixed(1)+'%','20 年期間，含換逆變器'],
+    ['每年減碳',(R.co2).toFixed(1)+' 公噸',`20 年約 ${(R.co2*20*.9).toFixed(0)} 公噸 CO₂`]
+  ];
+  $('ledger').innerHTML=rows.map(r=>`<div><dt>${r[0]}<small>${r[2]}</small></dt><dd>${r[1]}</dd></div>`).join('');
+}
+
+function attachHover(box,W,ml,mr,count,xOf,onMove){
+  const svg=box.querySelector('svg'),tip=box.querySelector('.tip');
+  const handler=e=>{
+    const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;
+    let i=Math.round(xOf.inv(px));i=Math.max(0,Math.min(count-1,i));
+    const o=onMove(i);tip.innerHTML=o.html;
+    const left=o.x/W*r.width,top=o.y/270*r.height;
+    tip.style.left=Math.min(Math.max(left,70),r.width-70)+'px';tip.style.top=Math.max(top,50)+'px';tip.style.opacity=1;
+  };
+  svg.onpointermove=handler;svg.onpointerdown=handler;
+  svg.onpointerleave=()=>{tip.style.opacity=0;svg.querySelectorAll('.hv').forEach(n=>n.setAttribute('opacity',0))};
+}
+
+function drawMonthly(R){
+  const box=$('cMonthly'),svg=box.querySelector('svg');
+  const W=620,H=270,ml=48,mr=10,mt=14,mb=30,pw=W-ml-mr,ph=H-mt-mb;
+  const maxV=niceMax(Math.max(...R.gen,...R.dem)*1.05),y=v=>mt+ph*(1-v/maxV),band=pw/12,bw=band*.56,cx=i=>ml+band*(i+.5);
+  let g='';
+  for(let i=0;i<=4;i++){const v=maxV/4*i;g+=`<line class="${i?'grid':'axis'}" x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${ml-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+  g+=`<rect class="hv" id="mHv" x="0" y="${mt}" width="${band}" height="${ph}" fill="#fff" opacity="0" rx="4"/>`;
+  R.gen.forEach((v,i)=>{g+=`<path d="${topRound(cx(i)-bw/2,y(v),bw,y(0)-y(v)-1,4)}" fill="var(--c1)"/><text class="tick" x="${cx(i)}" y="${H-9}" text-anchor="middle">${i+1}月</text>`});
+  g+=`<polyline fill="none" stroke="var(--c2)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="${R.dem.map((v,i)=>cx(i)+','+y(v)).join(' ')}"/>`;
+  svg.innerHTML=g;
+  const hv=svg.querySelector('#mHv');
+  attachHover(box,W,ml,mr,12,{inv:px=>(px-ml)/band-.5},i=>{
+    hv.setAttribute('x',ml+band*i);hv.setAttribute('opacity',.08);
+    return {x:cx(i),y:Math.min(y(R.gen[i]),y(R.dem[i]))-6,html:`<b>${i+1}月</b><br><span>發電</span> ${fmt(R.gen[i])} 度<br><span>用電</span> ${fmt(R.dem[i])} 度<br><span>自用</span> ${fmt(R.self[i])} 度 · <span>賣電</span> ${fmt(R.surplus[i])} 度`};
+  });
+  box.querySelector('details div').innerHTML=`<table><tr><th>月份</th><th>發電（度）</th><th>用電（度）</th><th>賣電（度）</th></tr>${R.gen.map((v,i)=>`<tr><td>${i+1}月</td><td>${fmt(v)}</td><td>${fmt(R.dem[i])}</td><td>${fmt(R.surplus[i])}</td></tr>`).join('')}</table>`;
+}
+
+function drawCash(R){
+  const box=$('cCash'),svg=box.querySelector('svg');
+  const W=620,H=270,ml=52,mr=14,mt=18,mb=30,pw=W-ml-mr,ph=H-mt-mb;
+  const lo=Math.min(...R.cum,0),hi=Math.max(...R.cum,0),step=niceStep((hi-lo)/4||1);
+  const vmin=Math.floor(lo/step)*step,vmax=Math.ceil(hi/step)*step;
+  const x=i=>ml+pw*i/20,y=v=>mt+ph*(1-(v-vmin)/(vmax-vmin)),y0=y(0);
+  let g='<defs><clipPath id="cUp"><rect x="0" y="0" width="'+W+'" height="'+y0+'"/></clipPath><clipPath id="cDn"><rect x="0" y="'+y0+'" width="'+W+'" height="'+(H-y0)+'"/></clipPath></defs>';
+  for(let v=vmin;v<=vmax+1e-6;v+=step){g+=`<line class="${Math.abs(v)<1?'axis':'grid'}" x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${ml-8}" y="${y(v)+4}" text-anchor="end">${wan(v)}</text>`}
+  for(let i=0;i<=20;i+=4)g+=`<text class="tick" x="${x(i)}" y="${H-9}" text-anchor="middle">${i?'第'+i+'年':'現在'}</text>`;
+  const pts=R.cum.map((v,i)=>x(i)+','+y(v)).join(' L');
+  const area=`M${x(0)},${y0} L${pts} L${x(20)},${y0}Z`;
+  g+=`<path d="${area}" fill="var(--c1)" opacity=".28" clip-path="url(#cUp)"/><path d="${area}" fill="var(--c2)" opacity=".26" clip-path="url(#cDn)"/>`;
+  g+=`<path d="M${pts}" fill="none" stroke="var(--on-deep)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  g+=`<text class="tick" x="${x(12)}" y="${y(R.cum[12])+18}" text-anchor="middle">換逆變器</text>`;
+  if(R.payback!=null){const px=x(R.payback);g+=`<circle cx="${px}" cy="${y0}" r="5.5" fill="var(--c2)" stroke="var(--deep)" stroke-width="2"/><text x="${px}" y="${y0-12}" text-anchor="${R.payback>15?'end':'middle'}" font-size="12.5" font-weight="500" fill="var(--on-deep)">第 ${R.payback.toFixed(1)} 年回本</text>`}
+  g+=`<line class="hv" id="cHv" x1="0" x2="0" y1="${mt}" y2="${mt+ph}" stroke="#fff" stroke-opacity=".5" opacity="0"/><circle class="hv" id="cDot" r="4.5" fill="var(--on-deep)" stroke="var(--deep)" stroke-width="2" opacity="0"/>`;
+  svg.innerHTML=g;
+  const hv=svg.querySelector('#cHv'),dot=svg.querySelector('#cDot');
+  attachHover(box,W,ml,mr,21,{inv:px=>(px-ml)/pw*20},i=>{
+    hv.setAttribute('x1',x(i));hv.setAttribute('x2',x(i));hv.setAttribute('opacity',1);dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(R.cum[i]));dot.setAttribute('opacity',1);
+    return {x:x(i),y:y(R.cum[i])-10,html:`<b>${i?'第 '+i+' 年底':'現在'}</b><br><span>累計淨現金</span> ${money(R.cum[i])}`};
+  });
+  box.querySelector('details div').innerHTML=`<table><tr><th>年</th><th>累計淨現金（NT$）</th></tr>${R.cum.map((v,i)=>`<tr><td>${i}</td><td>${v<0?'−':''}${fmt(Math.abs(v))}</td></tr>`).join('')}</table>`;
+}
+
+function drawRoof(s,R){
+  const A=s.area,W=Math.sqrt(A*1.5),H=A/W,pw=2.28,ph0=1.13;
+  const px=2.33,py0=s.roof==='flat'?1.95:1.16,m=.5;
+  const colsMax=Math.max(1,Math.floor((W-2*m)/px));let py=py0;
+  const rowsFit=Math.max(1,Math.floor((H-2*m)/py));
+  if(colsMax*rowsFit<R.N)py=(H-2*m)/Math.ceil(R.N/colsMax);
+  const cols=Math.min(colsMax,R.N),rows=Math.ceil(R.N/cols),phh=Math.min(ph0,py*.9);
+  const bw=cols*px,bh=rows*py,x0=(W-bw)/2,y0=(H-bh)/2;
+  let g=`<rect x="0" y="0" width="${W}" height="${H}" rx=".4" fill="#1D4152" stroke="#3B6173" stroke-width=".12"/>`;
+  let k=0;for(let r=0;r<rows;r++)for(let c=0;c<cols&&k<R.N;c++,k++){const x=x0+c*px,y=y0+r*py;
+    g+=`<rect x="${x}" y="${y}" width="${pw}" height="${phh}" rx=".06" fill="var(--c1)" stroke="#0E2430" stroke-width=".08"/><path d="M${x+pw/2},${y}V${y+phh}M${x},${y+phh/2}H${x+pw}" stroke="#0E2430" stroke-opacity=".45" stroke-width=".05"/>`}
+  const pad=1.2;
+  const svg=$('roofSvg');svg.setAttribute('viewBox',`${-pad} ${-pad} ${W+2*pad} ${H+2*pad}`);svg.innerHTML=g;
+  $('roofCap').textContent=`${ROOF_NAME[s.roof]} ${s.area} m²，約 ${W.toFixed(1)}×${H.toFixed(1)} 公尺；面板朝${DIR[s.az]}。`;
+}
+
+function renderLog(s,R,rec){
+  const items=[
+    [`日照基準 · ${s.city}`,`每瓩每年約 ${fmt(s.yield)} 度（理想條件）`],
+    ['朝向與傾角修正',`${DIR[s.az]}、${s.tilt}° → 效率 ${(orient(s.az,s.tilt)*100).toFixed(1)}%`],
+    ['遮蔭損失',`${SHADE_NAME[s.shade]} → −${Math.round(SHADE[s.shade]*100)}%`],
+    ['用電換算',`月電費 NT$ ${fmt(s.bill)} ≈ 每月 ${fmt(s.demandBase)} 度（夏月較高）`],
+    ['容量最佳化',`屋頂最多 ${rec.max} 片，每多一片須在 ${MARGIN_YEARS} 年內回本 → 建議 ${rec.N} 片`],
+    ['售電策略',s.mode==='full'?`全額躉購，每度 ${R.rate.toFixed(4)} 元`:`自用 ${fmt(R.annualSelf)} 度、賣電 ${fmt(R.annualGen-R.annualSelf)} 度`]
+  ];
+  $('log').innerHTML=items.map(i=>`<li><b>${i[0]}</b><span>${i[1]}</span></li>`).join('');
+}
+
+/* ===== Sky path ===== */
+const DECL={sum:23.44,eqx:0,win:-23.44};
+function todayDecl(){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return -23.44*Math.cos(2*Math.PI/365*(n+10))}
+function sunPos(decl,hr){const H=(hr-12)*15*rad,d=decl*rad,p=LAT*rad;
+  const sa=Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(H);
+  const alt=Math.asin(Math.max(-1,Math.min(1,sa)))/rad;
+  const az=180+Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(p)-Math.tan(d)*Math.cos(p))/rad;return {alt,az}}
+const SX=az=>60+(az-50)/260*670, SY=alt=>400-alt*3.8;
+function curve(decl){const pts=[];for(let h=4;h<=20;h+=.1){const p=sunPos(decl,h);if(p.alt>=0)pts.push([SX(p.az),SY(p.alt)])}return pts}
+const pathOf=pts=>'M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
+let skyKey='now';
+function curDecl(){return skyKey==='now'?todayDecl():DECL[skyKey]}
+function drawSkyStatic(){
+  let g='';
+  [30,60,90].forEach(a=>{g+=`<line x1="60" x2="730" y1="${SY(a)}" y2="${SY(a)}" stroke="#2A4958" stroke-width="1"/><text x="48" y="${SY(a)+4}" text-anchor="end" font-size="12" fill="#A8BCC6">${a}°</text>`});
+  [[90,'東'],[135,'東南'],[180,'南'],[225,'西南'],[270,'西']].forEach(([a,n])=>{g+=`<line x1="${SX(a)}" x2="${SX(a)}" y1="${SY(0)}" y2="${SY(0)+6}" stroke="#6F8997"/><text x="${SX(a)}" y="426" text-anchor="middle" font-size="13" fill="#A8BCC6">${n}</text>`});
+  g+=`<line x1="60" x2="730" y1="${SY(0)}" y2="${SY(0)}" stroke="#6F8997" stroke-width="1.5"/>`;
+  [['sum','夏至'],['eqx','春秋分'],['win','冬至']].forEach(([k,n])=>{const c=curve(DECL[k]);g+=`<path d="${pathOf(c)}" fill="none" stroke="#6F8997" stroke-width="1.2" stroke-dasharray="${k===skyKey?'0':'3 4'}" opacity="${k===skyKey?0:1}"/>`;
+    const mid=c[Math.floor(c.length/2)];g+=`<text x="${mid[0]}" y="${mid[1]-8}" text-anchor="middle" font-size="12" fill="#A8BCC6" opacity="${k===skyKey?0:1}">${n}</text>`});
+  const c=curve(curDecl()),area=pathOf(c)+`L${c[c.length-1][0]},${SY(0)}L${c[0][0]},${SY(0)}Z`;
+  g+=`<path d="${area}" fill="#F2A900" opacity=".13"/><path d="${pathOf(c)}" fill="none" stroke="#F2A900" stroke-width="2.4" stroke-linecap="round"/>`;
+  g+=`<g id="sunG" opacity="0"><line id="sunDrop" stroke="#F2A900" stroke-opacity=".45" stroke-dasharray="3 4"/><circle id="sunHalo" r="22" fill="#F2A900" opacity=".2"/><circle id="sunDot" r="10" fill="#F2A900" stroke="#FFE3A0" stroke-width="2"/></g>`;
+  $('skySvg').innerHTML=g;
+}
+function updateSun(){
+  const hr=+$('tod').value,decl=curDecl(),p=sunPos(decl,hr);
+  const hh=Math.floor(hr),mm=Math.round((hr-hh)*60);
+  $('todOut').textContent=`${String(mm===60?hh+1:hh).padStart(2,'0')}:${String(mm===60?0:mm).padStart(2,'0')} 太陽時`;
+  const cosH0=-Math.tan(LAT*rad)*Math.tan(decl*rad),len=2*Math.acos(Math.max(-1,Math.min(1,cosH0)))/rad/15;
+  $('rLen').textContent=len.toFixed(1)+' 小時';
+  const G=$('sunG');
+  if(p.alt>0){
+    const x=SX(p.az),y=SY(p.alt);G.setAttribute('opacity',1);
+    $('sunHalo').setAttribute('cx',x);$('sunHalo').setAttribute('cy',y);$('sunDot').setAttribute('cx',x);$('sunDot').setAttribute('cy',y);
+    const d=$('sunDrop');d.setAttribute('x1',x);d.setAttribute('x2',x);d.setAttribute('y1',y);d.setAttribute('y2',SY(0));
+    $('rAlt').textContent=p.alt.toFixed(0)+'°';$('rAz').textContent=p.az.toFixed(0)+'°';
+    $('rIrr').textContent=fmt(1050*Math.pow(Math.sin(p.alt*rad),1.2))+' W/m²';
+  }else{G.setAttribute('opacity',0);$('rAlt').textContent='夜間';$('rAz').textContent='—';$('rIrr').textContent='0 W/m²'}
+}
+let anim=null;
+function stopAnim(){if(anim){cancelAnimationFrame(anim);anim=null}$('play').setAttribute('aria-label','播放一天的太陽移動')}
+function runAnim(from,to,ms){
+  stopAnim();const t0=performance.now();
+  const tick=now=>{const k=Math.min(1,(now-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;$('tod').value=from+(to-from)*e;updateSun();anim=k<1?requestAnimationFrame(tick):null};
+  anim=requestAnimationFrame(tick);
+}
+document.querySelectorAll('input[name="skyday"]').forEach(r=>r.addEventListener('change',()=>{skyKey=r.value;drawSkyStatic();updateSun()}));
+$('tod').addEventListener('input',()=>{stopAnim();updateSun()});
+$('play').addEventListener('click',()=>{if(anim){stopAnim();return}$('play').setAttribute('aria-label','暫停');runAnim(5,19,9000)});
+drawSkyStatic();$('tod').value=11;updateSun();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)runAnim(5.5,12,4200);
+
+/* ===== Estimator wiring ===== */
+const form=document.querySelector('.form');
+let updateFrame=0;
+const queueUpdate=()=>{
+  if(updateFrame)cancelAnimationFrame(updateFrame);
+  updateFrame=requestAnimationFrame(()=>{updateFrame=0;update()});
+};
+form.querySelectorAll('input,select').forEach(control=>{
+  control.addEventListener('input',queueUpdate,{passive:true});
+  control.addEventListener('change',queueUpdate,{passive:true});
+  if(control.type==='range'){
+    // Fallback for mobile browsers that dispatch the final range value on touch end.
+    control.addEventListener('touchend',queueUpdate,{passive:true});
+    control.addEventListener('pointerup',queueUpdate,{passive:true});
+  }
+});
+$('np').addEventListener('input',()=>{$('follow').checked=false;queueUpdate()});
+$('np').addEventListener('change',queueUpdate,{passive:true});
+$('np').addEventListener('touchend',queueUpdate,{passive:true});
+$('np').addEventListener('pointerup',queueUpdate,{passive:true});
+$('follow').addEventListener('change',update);
+update();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<!-- Mobile compatibility patch v8: preserves the original graphics and map tile provider. -->
+<style id="mobile-compatibility-v8">
+:root{color-scheme:light}
+@media (max-width:760px){
+  html,body{max-width:100%;overflow-x:hidden}
+  main,section,header,footer,.wrap,.hero-in,.est-grid,.res,.sky,.chart,.roofbox{min-width:0;max-width:100%}
+  .hero-in,.est-grid{width:100%}
+  .sky{width:100%;}
+  #skySvg,.chart svg,.roofbox svg{display:block;width:100%;max-width:100%;height:auto;max-height:none}
+  .chart{width:100%;min-width:0;overflow:visible}
+  .res>*{min-width:0}
+  .rm .wrap{width:100%;min-width:0}
+  #rmMap{width:100%;height: min(520px, 62svh);min-height:300px}
+  .form input[type="range"],.sky-ctl input[type="range"],.stepper input[type="range"]{
+    -webkit-appearance:none;appearance:none;
+    display:block;width:100%;min-width:0;height:40px;min-height:40px;
+    margin:4px 0;padding:0;background:transparent;
+    cursor:pointer;touch-action:pan-y;accent-color:var(--sun);
+  }
+  input[type="range"]::-webkit-slider-runnable-track{
+    height:6px;border-radius:999px;background:var(--line);
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:22px;height:22px;margin-top:-8px;border-radius:50%;
+    border:2px solid var(--deep);background:var(--sun);
+    box-shadow:0 1px 4px rgba(0,0,0,.25);
+  }
+  input[type="range"]::-moz-range-track{
+    height:6px;border-radius:999px;background:var(--line);
+  }
+  input[type="range"]::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;
+    border:2px solid var(--deep);background:var(--sun);
+    box-shadow:0 1px 4px rgba(0,0,0,.25);
+  }
+  .sky-ctl input[type="range"]::-webkit-slider-runnable-track,
+  .stepper input[type="range"]::-webkit-slider-runnable-track,
+  .sky-ctl input[type="range"]::-moz-range-track,
+  .stepper input[type="range"]::-moz-range-track{background:var(--line-deep)}
+  .sky-ctl{gap:10px;min-width:0}
+  .sky-ctl output{min-width:5.8em;font-size:12px}
+}
+@media (max-width:480px){
+  .hero{padding-left:14px;padding-right:14px}
+  .sky{padding:14px 12px}
+  .est{padding-left:14px;padding-right:14px}
+  .res{padding:20px 14px}
+  .big{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .big dd{font-size:clamp(23px,7vw,30px)}
+  .chart svg{width:100%;height:auto}
+  .roofbox svg{width:100%;height:auto}
+}
+</style>
+<script>
+(()=>{
+  const mapEl=document.getElementById('rmMap');
+  const refreshMap=()=>{
+    if(window.__helioRoofMap){
+      requestAnimationFrame(()=>window.__helioRoofMap.invalidateSize({pan:false}));
+    }
+  };
+  if(mapEl&&window.__helioRoofMap&&'ResizeObserver'in window){
+    new ResizeObserver(refreshMap).observe(mapEl);
+  }
+  window.addEventListener('resize',refreshMap,{passive:true});
+  window.addEventListener('orientationchange',()=>setTimeout(refreshMap,250),{passive:true});
+})();
+</script>
+
+</body>
+</html>
